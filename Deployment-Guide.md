@@ -1,0 +1,58 @@
+## Install OwnCloud
+Add the OwnCloud community repository
+```
+$ sudo su
+$ cd /etc/yum.repos.d/
+$ wget http://download.opensuse.org/repositories/isv:ownCloud:community/CentOS_CentOS-6/isv:ownCloud:community.repo
+$ yum -y install owncloud
+```
+
+## Install Cr8it
+Switch back to the devel user, install git and clone the repository. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page of the project's github repo.
+```
+$ sudo yum -y install git
+$ git clone git@github.com:IntersectAustralia/owncloud.git
+$ cd ownlcloud
+$ git submodule init
+$ git submodule update
+```
+ 
+Now go to owncloud apps subdirectory and link the appropriate folders, but first you will have to change the devel folder permissions so that the apache user can resolve the symlinks
+```
+$ sudo su
+$ cd /home
+$ chmod a+x devel/
+```
+ 
+If you create the links with the apache user you will also be able to test they are working.
+```
+$ chsh -s /bin/bash apache # sets a login shell for the apache user
+$ su apache
+$ cd /var/www/html/owncloud/apps/
+$ ln -s /home/devel/owncloud/apps/crate_it
+$ ln -s /home/devel/owncloud/apps/file_previewer
+```
+
+## Configure Apache
+Now test that you can follow the links as the apache user by trying to cd into the linked folders.
+Edit the OwnCloud Apache config file in /etc/httpd/conf.d/owncloud.conf and add the Options FollowSymLinks line so it looks like the following:
+
+owncloud.conf
+```
+<Directory /var/www/html/owncloud>
+Options FollowSymLinks
+AllowOverride All
+</Directory>
+```
+ 
+Start up Apache and make sure it starts on boot
+```
+$ service httpd start
+$ chkconfig httpd on
+```
+ 
+Set up an admin accound on OwnCloud by visiting your http://<HOSTNAME>.intersect.org.au/owncloud/
+The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps' icon, locate cr8it, then click enable.
+
+## Updating Cr8it
+Cr8it is an ordinary git repository, so you can just ssh into the server as the devel user, and do a git pull. If you want to switch to a specific tag, you can git checkout <tag>.
