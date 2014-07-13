@@ -1,4 +1,4 @@
-Welcome to the Intersect Cr8it Project Wiki!
+Welcome to the project wiki for CrateIt!
 
 Please feel free to browse any of the following documentation.
 
