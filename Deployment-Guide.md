@@ -54,5 +54,8 @@ $ chkconfig httpd on
 Set up an admin accound on OwnCloud by visiting your http://<HOSTNAME>.intersect.org.au/owncloud/
 The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps' icon, locate cr8it, then click enable.
 
+Please run the following smoke tests to ensure the new deployment was succesful. 
+[Smoke Tests](https://github.com/IntersectAustralia/owncloud/blob/master/apps/crate_it/doc/smoke%20tests.pdf)
+
 ## Updating Cr8it
 Cr8it is an ordinary git repository, so you can just ssh into the server as the devel user, and do a git pull. If you want to switch to a specific tag, you can git checkout <tag>.
