@@ -1,7 +1,7 @@
 ## Install OwnCloud
 Add the OwnCloud community repository
 ```
-$ sudo su -
+$ sudo su
 $ cd /etc/yum.repos.d/
 $ wget http://download.opensuse.org/repositories/isv:ownCloud:community/CentOS_CentOS-6/isv:ownCloud:community.repo
 $ yum -y install owncloud
