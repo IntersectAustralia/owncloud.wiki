@@ -35,7 +35,7 @@ $ ln -s /home/devel/owncloud/apps/file_previewer
 
 ## Configure Apache
 Now test that you can follow the links as the apache user by trying to cd into the linked folders.
-Edit the OwnCloud Apache config file in /etc/httpd/conf.d/owncloud.conf and add the Options FollowSymLinks line so it looks like the following:
+Log in as root (sudo su -) then edit the OwnCloud Apache config file in /etc/httpd/conf.d/owncloud.conf and add the Options FollowSymLinks line so it looks like the following:
 
 owncloud.conf
 ```
@@ -47,6 +47,7 @@ AllowOverride All
  
 Start up Apache and make sure it starts on boot
 ```
+$ sudo su -
 $ service httpd start
 $ chkconfig httpd on
 ```
