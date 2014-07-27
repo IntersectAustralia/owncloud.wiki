@@ -7,6 +7,21 @@ $ wget http://download.opensuse.org/repositories/isv:ownCloud:community/CentOS_C
 $ yum -y install owncloud
 ```
 
+This will install the latest version of Owncloud. If you wish to install an older version, change the command to include the version, e.g:
+
+```
+yum install owncloud-6.0.4-10.1.noarch
+```
+
+If you encounter issues where yum still attempts to install the latest version, you can still install older versions manually. e.g:
+
+```
+$ wget http://download.opensuse.org/repositories/isv:/ownCloud:/community/RedHat_RHEL-6/noarch/owncloud-6.0.4-10.1.noarch.rpm
+$ wget http://download.opensuse.org/repositories/isv:/ownCloud:/community/RedHat_RHEL-6/noarch/owncloud-3rdparty-6.0.4-10.1.noarch.rpm
+$ rpm -Uvh owncloud-6.0.4-10.1.noarch.rpm owncloud-3rdparty-6.0.4-10.1.noarch.rpm
+```
+
+
 ## Install Cr8it
 Switch back to the devel user, install git and clone the repository. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page of the project's github repo.
 ```
