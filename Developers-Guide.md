@@ -2,7 +2,11 @@
 
 #### Download Packages Required
 
-Download Vagrant and Virtual Box
+Download Vagrant and VirtualBox. Once Vagrant has been installed, it's recommended that you install the vbguest plugin to keep the VirtualBox guest additions in sync with the VirtualBox version. In the same directory as your `Vagrantfile` type:
+
+```
+$ vagrant plugin install vagrant-vbguest
+```
 
 #### Set up environment
 
