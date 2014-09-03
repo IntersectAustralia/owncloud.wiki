@@ -10,7 +10,7 @@ $ yum -y install owncloud
 This will install the latest version of Owncloud. If you wish to install an older version, change the command to include the version, e.g:
 
 ```
-yum install owncloud-6.0.4-10.1.noarch
+$ yum -y install owncloud-6.0.4-10.1.noarch
 ```
 
 If you encounter issues where yum still attempts to install the latest version, you can still install older versions manually. e.g:
@@ -22,7 +22,7 @@ $ rpm -Uvh owncloud-6.0.4-10.1.noarch.rpm owncloud-3rdparty-6.0.4-10.1.noarch.rp
 ```
 
 ## Install Cr8it Dependencies
-Cr8it has an ePub download feature which is dependency on [Calibre](http://calibre-ebook.com/). To install Calibre:
+Cr8it has an ePub download feature which is dependent on [Calibre](http://calibre-ebook.com/). To install Calibre:
 ```
 $ sudo -v && wget --no-check-certificate -nv -O- https://raw.githubusercontent.com/kovidgoyal/calibre/master/setup/linux-installer.py | sudo python -c "import sys; main=lambda:sys.stderr.write('Download failed\n'); exec(sys.stdin.read()); main()"
 ```
