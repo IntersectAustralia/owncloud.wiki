@@ -81,11 +81,36 @@ $ sudo su
 $ service httpd start
 $ chkconfig httpd on
 ```
+### Set Up Admin Account
+Set up an admin account on OwnCloud by visiting:
+```
+http://<HOSTNAME>.intersect.org.au/owncloud/
+```
+Enter a username and password. Now you should be able to log into Owncloud with the credentials you entered.
  
-Set up an admin accound on OwnCloud by visiting your http://<HOSTNAME>.intersect.org.au/owncloud/
-The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps' icon, locate cr8it, then click enable.
+## Configure Owncloud and Cr8it
 
-Please run the following smoke tests to ensure the new deployment was succesful. 
+### Enable App Framework Plugin
+The App Framework plugin is required for cr8it to work properly. To enable the framework, click on the '+ Apps' icon, locate 'App Framework' (NOT 'App Framework for Owncloud'!), then click 'Enable'.
+
+### Enable Cr8it Plugin
+The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps' icon, locate 'Cr8it', then click 'Enable'.
+
+### Edit Cr8it Config File
+
+Edit the file '/var/www/html/owncloud/data/cr8it_config.json' with the correct settings. To make sure you have the correct format, simply copy the [sample cr8it config file](https://github.com/IntersectAustralia/owncloud/blob/master/apps/crate_it/sample_cr8it_config.json) into '/var/www/html/owncloud/data/cr8it_config.json', then replace the place-fillers accordingly.
+
+Once you have completed the cr8it_config.json file, restart the server:
+```
+$ sudo su
+$ service httpd restart
+```
+NOTE
+
+If you go to the Crate It page and you cannot see any folders/files, or the metadata section on the right hand side, that the cr8it config file is not set up properly. Edit the file again, then restart the server.
+
+### Smoke Tests
+You should now have completed the Cr8it Installation Process. Please run the following smoke tests to ensure the new deployment was successful. 
 [Smoke Tests](https://github.com/IntersectAustralia/owncloud/blob/master/apps/crate_it/doc/smoke%20tests.pdf?raw=true)
 
 ## Updating Cr8it
