@@ -7,3 +7,5 @@ Please feel free to browse any of the following documentation.
 
 ###  For developers:
 * [[Developers Guide]] - useful information for future developers of the application
+
+For the user guide, please visit the [Cr8it Documentation Repository] (https://github.com/IntersectAustralia/cr8it_doc).
