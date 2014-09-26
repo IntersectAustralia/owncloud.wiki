@@ -115,3 +115,23 @@ You should now have completed the Cr8it Installation Process. Please run the fol
 
 ## Updating Cr8it
 Cr8it is an ordinary git repository, so you can just ssh into the server as the devel user, and do a git pull. If you want to switch to a specific tag, you can git checkout <tag>.
+
+## Performance Tweaks
+Owncloud and Cr8it can begin to run progressively more slowly. This page documents a few workarounds that may improve performance.
+
+### Disable Apps
+In the apps configuration page ('+ Apps' button on the bottom left), disable all apps other than Cr8it.
+
+### Cron Settings
+Go into admin settings and change the 'Cron' section to Cron. The default setting is AJAX which means all background tasks are run on every page load!
+
+### Manually Clear Cruft
+1. Log in to the server where Owncloud is running
+2. Change to root user
+```
+$ sudo root
+```
+3. Go to the owncloud data directory (.e.g /var/www/html/owncloud/data)
+
+Each user has their own subdirectory here. Within each user's subdirectory there are two other subdirectories that contain artifacts from two owncloud apps in particular that appear to slow down the system ('versions' and 'full text search'). The easiest way to clear these out is to delete the contents of the files_trashbin/ and lucene_index/ directories. 
+
