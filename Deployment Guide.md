@@ -98,7 +98,12 @@ The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps
 
 ### Edit Cr8it Config File
 
-Edit the file '/var/www/html/owncloud/data/cr8it_config.json' with the correct settings. To make sure you have the correct format, simply copy the [sample cr8it config file](https://github.com/IntersectAustralia/owncloud/blob/master/apps/crate_it/sample_cr8it_config.json) into '/var/www/html/owncloud/data/cr8it_config.json', then replace the place-fillers accordingly.
+Edit the file '/var/www/html/owncloud/data/cr8it_config.json' with the correct settings. To make sure you have the correct format, simply copy the [sample cr8it config file](https://github.com/IntersectAustralia/owncloud/blob/master/apps/crate_it/sample_cr8it_config.json) into '/var/www/html/owncloud/data/cr8it_config.json', then replace the place-fillers (text in "<>") accordingly.
+In particular, please update these entries:
+* "mint" - Change the url to your mint server url.  This is where Cr8it get the Creators and Grants lookup information. 
+* "publish endpoints" - Change the test sword server (if any) and real sword server (where you'd like to publish to) settings, make sure you have the correct credentials.
+
+The rest of the settings should remain untouched.
 
 Once you have completed the cr8it_config.json file, restart the server:
 ```
