@@ -127,10 +127,7 @@ Go into admin settings and change the 'Cron' section to Cron. The default settin
 
 ### Manually Clear Cruft
 1. Log in to the server where Owncloud is running
-2. Change to root user
-```
-$ sudo root
-```
+2. Change to root user ('sudo root')
 3. Go to the owncloud data directory (.e.g /var/www/html/owncloud/data)
 
 Each user has their own subdirectory here. Within each user's subdirectory there are two other subdirectories that contain artifacts from two owncloud apps in particular that appear to slow down the system ('versions' and 'full text search'). The easiest way to clear these out is to delete the contents of the files_trashbin/ and lucene_index/ directories. 
