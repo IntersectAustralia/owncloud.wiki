@@ -4,12 +4,6 @@ Add the OwnCloud community repository
 $ sudo su
 $ cd /etc/yum.repos.d/
 $ wget http://download.opensuse.org/repositories/isv:ownCloud:community/CentOS_CentOS-6/isv:ownCloud:community.repo
-$ yum -y install owncloud
-```
-
-This will install the latest version of Owncloud. If you wish to install an older version, change the command to include the version, e.g:
-
-```
 $ yum -y install owncloud-6.0.4-10.1.noarch
 ```
 
@@ -24,6 +18,7 @@ $ rpm -Uvh owncloud-6.0.4-10.1.noarch.rpm owncloud-3rdparty-6.0.4-10.1.noarch.rp
 ## Install Cr8it Dependencies
 Cr8it has an ePub download feature which is dependent on [Calibre](http://calibre-ebook.com/). To install Calibre:
 ```
+$ sudo yum install xz.x86_64
 $ sudo -v && wget --no-check-certificate -nv -O- https://raw.githubusercontent.com/kovidgoyal/calibre/master/setup/linux-installer.py | sudo python -c "import sys; main=lambda:sys.stderr.write('Download failed\n'); exec(sys.stdin.read()); main()"
 ```
 
@@ -38,7 +33,10 @@ $ sudo yum -y install libtool-ltdl
 ```
 
 ## Install Cr8it
-Switch back to the devel user, install git and clone the repository. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page of the project's github repo.
+1. Switch back to normal user (i.e. exit out of root user).
+2. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page of the project's github repo.
+See https://help.github.com/articles/generating-ssh-keys/ for more details
+3. Install git and clone the repository. 
 ```
 $ sudo yum -y install git
 $ git clone git@github.com:IntersectAustralia/owncloud.git
@@ -46,21 +44,21 @@ $ cd ownlcloud
 $ git submodule init
 $ git submodule update
 ```
- 
-Now go to owncloud apps subdirectory and link the appropriate folders, but first you will have to change the devel folder permissions so that the apache user can resolve the symlinks
+4. Change the user folder ("/home/username") permissions so that the apache user can resolve the symlinks
 ```
 $ sudo su
 $ cd /home
-$ chmod a+x devel/
+$ chmod a+x <username>/
 ```
- 
+
+5. Go to owncloud apps subdirectory and link the appropriate folders.
 If you create the links with the apache user you will also be able to test they are working.
 ```
 $ chsh -s /bin/bash apache # sets a login shell for the apache user
 $ su apache
 $ cd /var/www/html/owncloud/apps/
-$ ln -s /home/devel/owncloud/apps/crate_it
-$ ln -s /home/devel/owncloud/apps/file_previewer
+$ ln -s /home/<username>/owncloud/apps/crate_it
+$ ln -s /home/<username>/owncloud/apps/file_previewer
 ```
 
 ## Configure Apache
@@ -136,4 +134,3 @@ Go into admin settings and change the 'Cron' section to Cron. The default settin
 3. Go to the owncloud data directory (.e.g /var/www/html/owncloud/data)
 
 Each user has their own subdirectory here. Within each user's subdirectory there are two other subdirectories that contain artifacts from two owncloud apps in particular that appear to slow down the system ('versions' and 'full text search'). The easiest way to clear these out is to delete the contents of the files_trashbin/ and lucene_index/ directories. 
-
