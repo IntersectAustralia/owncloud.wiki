@@ -1,18 +1,12 @@
 ## Install OwnCloud
-Add the OwnCloud community repository
+
+Install Owncloud 6.0.4 (/path/to/your/webservers/document-root is likely to be /var/www/html):
 ```
 $ sudo su
-$ cd /etc/yum.repos.d/
-$ wget http://download.opensuse.org/repositories/isv:ownCloud:community/CentOS_CentOS-6/isv:ownCloud:community.repo
-$ yum -y install owncloud-6.0.4-10.1.noarch
-```
-
-If you encounter issues where yum still attempts to install the latest version, you can still install older versions manually. e.g:
-
-```
-$ wget http://download.opensuse.org/repositories/isv:/ownCloud:/community/RedHat_RHEL-6/noarch/owncloud-6.0.4-10.1.noarch.rpm
-$ wget http://download.opensuse.org/repositories/isv:/ownCloud:/community/RedHat_RHEL-6/noarch/owncloud-3rdparty-6.0.4-10.1.noarch.rpm
-$ rpm -Uvh owncloud-6.0.4-10.1.noarch.rpm owncloud-3rdparty-6.0.4-10.1.noarch.rpm
+$ cd ~
+$ wget https://download.owncloud.org/community/owncloud-6.0.4.tar.bz2
+$ tar xvjf owncloud-6.0.4.tar.bz2
+$ sudo cp -r owncloud /path/to/your/webservers/document-root
 ```
 
 ## Install Cr8it Dependencies
@@ -34,13 +28,13 @@ $ sudo yum -y install libtool-ltdl
 
 ## Install Cr8it
 1. Switch back to normal user (i.e. exit out of root user).
-2. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page of the project's github repo.
+2. If this is a brand new server you will need to create a ssh key ($ ssh-keygen -t rsa), and add it ($ cat ~/.ssh/id_rsa.pub) to the deploy keys on the settings page (https://github.com/IntersectAustralia/owncloud/settings/keys) of the project's github repo.
 See https://help.github.com/articles/generating-ssh-keys/ for more details
 3. Install git and clone the repository. 
 ```
 $ sudo yum -y install git
 $ git clone git@github.com:IntersectAustralia/owncloud.git
-$ cd ownlcloud
+$ cd owncloud
 $ git submodule init
 $ git submodule update
 ```
@@ -51,14 +45,13 @@ $ cd /home
 $ chmod a+x <username>/
 ```
 
-5. Go to owncloud apps subdirectory and link the appropriate folders.
-If you create the links with the apache user you will also be able to test they are working.
+5. Make sure you are still logged in as root user. Go to owncloud apps subdirectory and link the appropriate folders.
 ```
-$ chsh -s /bin/bash apache # sets a login shell for the apache user
-$ su apache
 $ cd /var/www/html/owncloud/apps/
 $ ln -s /home/<username>/owncloud/apps/crate_it
 $ ln -s /home/<username>/owncloud/apps/file_previewer
+$ chown -R apache:apache /home/<username>/owncloud/apps/crate_it
+$ chown -R apache:apache /home/<username>/owncloud/apps/file_previewer
 ```
 
 ## Configure Apache
