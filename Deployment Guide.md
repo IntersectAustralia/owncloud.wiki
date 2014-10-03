@@ -1,12 +1,12 @@
 ## Install OwnCloud
 
-Install Owncloud 6.0.4 (/path/to/your/webservers/document-root is likely to be /var/www/html):
+Install Owncloud 6.0.4 (Note that we assume '/var/www/html' is your webserver document root):
 ```
 $ sudo su
 $ cd ~
 $ wget https://download.owncloud.org/community/owncloud-6.0.4.tar.bz2
 $ tar xvjf owncloud-6.0.4.tar.bz2
-$ sudo cp -r owncloud /path/to/your/webservers/document-root
+$ sudo cp -r owncloud /var/www/html
 ```
 
 ## Install Cr8it Dependencies
@@ -52,6 +52,13 @@ $ ln -s /home/<username>/owncloud/apps/crate_it
 $ ln -s /home/<username>/owncloud/apps/file_previewer
 $ chown -R apache:apache /home/<username>/owncloud/apps/crate_it
 $ chown -R apache:apache /home/<username>/owncloud/apps/file_previewer
+```
+
+6. Make sure you are still logged in as root user. Set the correct permission for all owncloud directories.
+```
+$ chown -R apache:apache /var/www/html/owncloud
+$ find /var/www/html/owncloud -type d -exec chmod 750 {} \;
+$ find /var/www/html/owncloud -type f -exec chmod 640 {} \;
 ```
 
 ## Configure Apache
