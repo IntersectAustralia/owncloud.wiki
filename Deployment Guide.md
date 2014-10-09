@@ -61,6 +61,13 @@ $ find /var/www/html/owncloud -type d -exec chmod 750 {} \;
 $ find /var/www/html/owncloud -type f -exec chmod 640 {} \;
 ```
 
+## Install Apache and PHP
+You will need to install Apache and PHP if these have not already been installed:
+
+```
+$ sudo yum install httpd php php-dom php-mbstring php-gd php-pdo
+```
+
 ## Configure Apache
 Now test that you can follow the links as the apache user by trying to cd into the linked folders.
 Log in as root (sudo su) then edit the OwnCloud Apache config file in /etc/httpd/conf.d/owncloud.conf and add the Options FollowSymLinks line so it looks like the following:
