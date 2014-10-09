@@ -1,3 +1,5 @@
+This guide assumes that the target system is running CentOS 6.5
+
 ## Install OwnCloud
 
 Install Owncloud 6.0.4 (Note that we assume '/var/www/html' is your webserver document root):
