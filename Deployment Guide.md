@@ -98,7 +98,7 @@ Enter a username and password. Now you should be able to log into Owncloud with 
 ## Configure Owncloud and Cr8it
 
 ### Enable App Framework Plugin
-The App Framework plugin is required for cr8it to work properly. To enable the framework, click on the '+ Apps' icon, locate 'App Framework' (NOT 'App Framework for Owncloud'!), then click 'Enable'.
+The App Framework plugin is required for cr8it to work properly. To enable the framework, click on the '+ Apps' icon, locate 'App Framework for Owncloud', then click 'Enable'.
 
 ### Enable Cr8it Plugin
 The cr8it plugin might not be enabled by default. To do so, click on the '+ Apps' icon, locate 'Cr8it', then click 'Enable'.
