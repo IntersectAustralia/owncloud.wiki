@@ -75,7 +75,15 @@ Start java selenium server
 # Assuming you are inside the owncloud directory (where you cloned the project)
 $ cd apps/crate_it
 $ bin/selenium/start.sh
+```
 
+If you are running tests on host machine against a guest vagrant system, you will need to set the following environment variable:
+
+```
+$ export TEST_ENV=vagarant
+```
+
+```
 # Now you can run tests as follows:
 $ bin/behat features/your_behat_test.feature
 ```
