@@ -67,6 +67,8 @@ Install components
 $ php -d detect_unicode=Off composer.phar install --prefer-source -v
 ```
 
+Create a test user account that the tests can run against, with username / password "test". This step will currently has to be done manually.
+
 Start java selenium server
 
 ```
