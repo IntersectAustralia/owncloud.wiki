@@ -80,7 +80,7 @@ $ bin/selenium/start.sh
 If you are running tests on host machine against a guest vagrant system, you will need to set the following environment variable:
 
 ```
-$ export TEST_ENV=vagarant
+$ export TEST_ENV=vagrant
 ```
 
 ```
