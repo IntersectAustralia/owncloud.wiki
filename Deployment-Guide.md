@@ -67,7 +67,7 @@ $ find /var/www/html/owncloud -type f -exec chmod 640 {} \;
 You will need to install Apache and PHP if these have not already been installed:
 
 ```
-$ sudo yum install httpd php php-dom php-mbstring php-gd php-pdo
+$ sudo yum install httpd php php-dom php-mbstring php-gd php-pdo mod_xsendfile
 ```
 
 ## Configure Apache
@@ -79,6 +79,8 @@ owncloud.conf
 <Directory /var/www/html/owncloud>
 Options FollowSymLinks
 AllowOverride All
+XSendFile On
+XSendFilePath /tmp/cr8it/crates
 </Directory>
 ```
  
